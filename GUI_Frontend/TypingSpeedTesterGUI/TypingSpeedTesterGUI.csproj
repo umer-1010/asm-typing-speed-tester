@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Target Windows only (WPF requires Windows) -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>TypingSpeedTesterGUI</AssemblyName>
+    <RootNamespace>TypingSpeedTesterGUI</RootNamespace>
+    <!-- Force x86 so P/Invoke loads the 32-bit TypingEngine.dll correctly -->
+    <PlatformTarget>x86</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Platforms>AnyCPU;x86</Platforms>
+  </PropertyGroup>
+
+  <!-- Copy TypingEngine.dll to output directory automatically on build -->
+  <ItemGroup>
+    <Content Include="..\..\ASM_Backend\TypingEngine.dll" Condition="Exists('..\..\ASM_Backend\TypingEngine.dll')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>
