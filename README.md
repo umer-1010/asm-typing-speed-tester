@@ -2,7 +2,10 @@
 
 A typing speed tester built with **x86 Assembly (MASM)** for the computation engine and **C# WPF** for the graphical interface, demonstrating low-level programming concepts through a practical, interactive application.
 
-The project also includes a fully standalone **console version** written entirely in x86 Assembly using the Irvine32 library.
+The project has two independent parts:
+
+- **GUI application** — a C# WPF frontend calls six functions exported by a 32-bit MASM DLL (`TypingEngine.dll`) via P/Invoke. The assembly DLL handles sentence selection, WPM calculation, accuracy analysis, mistake counting, and performance rating. The WPF frontend handles all UI, input capture, live statistics display, and per-character colour-coded feedback.
+- **Console application** — a fully standalone version (`TypingSpeedTester.asm`) written entirely in x86 Assembly using the Irvine32 library, with non-blocking key polling via Win32 `PeekConsoleInput`.
 
 ## Features
 
